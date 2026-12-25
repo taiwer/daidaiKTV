@@ -1,0 +1,52 @@
+# Netease-KTV
+#   CPU only:      docker compose up -d
+#   NVIDIA GPU:    docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+#   No local separator (other machines do the separation, see docker-compose.separator.yml):
+#                  set KTV_SEPARATOR=off in .env, then: docker compose up -d --no-deps app
+# Then open http://<this machine's LAN IP>:8686 (copy .env.example to .env to customize).
+name: netease-ktv
+
+services:
+  app:
+    build: .
+    image: netease-ktv/app:latest
+    restart: unless-stopped
+    ports:
+      - "${KTV_PORT:-8686}:8686"
+    environment:
+      SEPARATOR_URL: http://separator:9000
+      # off = no local separator node (add separator servers in 后台管理 /admin instead)
+      KTV_SEPARATOR: ${KTV_SEPARATOR:-on}
+      ACCESS_TOKEN: ${ACCESS_TOKEN:-}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      AUDIO_LEVEL: ${AUDIO_LEVEL:-exhigh}
+      ENABLE_UNBLOCK: ${ENABLE_UNBLOCK:-false}
+      UNBLOCK_SOURCES: ${UNBLOCK_SOURCES:-unm}
+      SCORING_ENABLED: ${SCORING_ENABLED:-true}
+      SCORE_TOLERANCE: ${SCORE_TOLERANCE:-1.0}
+      MV_PRELOAD: ${MV_PRELOAD:-true}
+      MV_RESOLUTION: ${MV_RESOLUTION:-720}
+      CACHE_LIMIT_GB: ${CACHE_LIMIT_GB:-20}
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      - ktv-data:/data
+    depends_on:
+      - separator
+
+  separator:
+    build:
+      context: ./separator
+      args:
+        SEPARATOR_TAG: cpu
+    image: netease-ktv/separator:cpu
+    restart: unless-stopped
+    environment:
+      SEPARATOR_MODEL: ${SEPARATOR_MODEL:-}
+      JOBS_DIR: /data/separator-jobs
+    volumes:
+      - ktv-data:/data
+      - ktv-models:/models
+
+volumes:
+  ktv-data:
+  ktv-models:

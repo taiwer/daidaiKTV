@@ -155,3 +155,22 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# daidaiKTV
+/logs/
+/models/
+/source.zip
+*.log
+.DS_Store
+__pycache__/
+node_modules/
+dist/
+data/
+.env
+.env.*
+!.env.example
+/runtime/*
+!/runtime/brand.cjs
+!/runtime/cat.svg
+!/runtime/package*.json
+!/runtime/exclude.txt

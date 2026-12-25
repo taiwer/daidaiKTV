@@ -1,0 +1,20 @@
+<defs>
+<linearGradient id="bg" x2=".75" y2="1"><stop stop-color="#ff7691"/><stop offset=".55" stop-color="#ed397e"/><stop offset="1" stop-color="#873ada"/></linearGradient>
+<path id="face" d="M18 57Q12 30 18 18Q23 11 47 32Q64 27 81 32Q104 12 110 17Q116 23 110 57C128 94 96 111 64 111S1 94 18 57Z"/>
+<clipPath id="coat"><use href="#face"/></clipPath>
+</defs>
+<rect width="128" height="128" rx="32" fill="url(#bg)"/>
+<use href="#face" fill="#241827" stroke="#fff0cb" stroke-width="5"/>
+<g clip-path="url(#coat)">
+<path fill="#663539" d="M10 50Q40 50 40 76T24 110H3ZM75 23L111 9L120 55Q92 53 91 79Q68 72 79 51Z"/>
+<path fill="#f69236" d="M9 14L49 22Q38 32 51 40Q49 49 33 48L26 62L16 57ZM63 25Q80 29 84 10L99 20Q79 34 92 44L83 43Q74 50 81 56Q63 54 67 68L57 74Q50 60 60 47L54 49Z M125 62Q101 58 99 76Q83 75 91 92Q77 91 83 113L119 109ZM11 81Q24 88 30 75Q42 84 33 94L45 96L39 111H12Z"/>
+<path fill="#ffcb70" d="M15 38L32 44L20 55ZM65 43L76 35L69 50L72 56L59 67ZM97 90Q104 83 116 82L105 104L88 102Z"/>
+</g>
+<path fill="#ff8b94" stroke="#241827" stroke-width="3" stroke-linejoin="round" d="M24 26L38 39L25 43ZM104 26L90 39L103 43Z"/>
+<path d="M31 68Q40 55 49 67M79 67Q88 55 97 68" fill="none" stroke="#1c1021" stroke-width="9" stroke-linecap="round"/>
+<path d="M31 68Q40 55 49 67M79 67Q88 55 97 68" fill="none" stroke="#fff0c5" stroke-width="4.5" stroke-linecap="round"/>
+<path fill="#ff79a2" d="M59 71Q64 69 69 71Q69 74 64 77Q59 74 59 71"/>
+<path d="M49 81Q58 84 64 78Q70 84 79 81Q76 101 64 101Q52 101 49 81" fill="#100f1b" stroke="#ffdda6" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M55 93Q64 85 73 93Q64 106 55 93" fill="#ff5d8a"/>
+<path d="M30 76l-3 4m10-4-3 4m59-4-3 4m10-4-3 4" stroke="#ff7796" stroke-width="3" stroke-linecap="round"/>
+<path d="M57 6Q58 16 68 17Q58 18 57 27Q55 18 46 17Q55 16 57 6" fill="#fff5af"/>
